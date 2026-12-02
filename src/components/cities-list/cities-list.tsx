@@ -1,10 +1,12 @@
+import { memo } from 'react';
+
 type CitiesListProps = {
   cities: readonly string[];
   activeCity: string;
   onCityChange: (city: string) => void;
 };
 
-export const CitiesList = ({ cities, activeCity, onCityChange }: CitiesListProps) => (
+export const CitiesList = memo(({ cities, activeCity, onCityChange }: CitiesListProps) => (
   <ul className="locations__list tabs__list">
     {cities.map((city) => (
       <li key={city} className="locations__item">
@@ -18,4 +20,6 @@ export const CitiesList = ({ cities, activeCity, onCityChange }: CitiesListProps
       </li>
     ))}
   </ul>
-);
+));
+
+CitiesList.displayName = 'CitiesList';

@@ -1,10 +1,12 @@
+import { memo } from 'react';
+
 type SortingOptionsProps = {
   options: string[];
   activeFilter: string;
   onFilterChange: (option: string) => void;
 };
 
-export const SortingOptions = ({
+export const SortingOptions = memo(({
   options,
   activeFilter,
   onFilterChange,
@@ -21,4 +23,6 @@ export const SortingOptions = ({
       </li>
     ))}
   </ul>
-);
+));
+
+SortingOptions.displayName = 'SortingOptions';

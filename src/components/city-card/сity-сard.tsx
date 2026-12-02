@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { Offer } from '../../types';
 
@@ -7,7 +8,7 @@ type CityCardProps = {
   variant?: 'cities' | 'favorites' | 'near-places';
 };
 
-export const CityCard = ({ offer, onCardHover, variant = 'cities' }: CityCardProps) => {
+export const CityCard = memo(({ offer, onCardHover, variant = 'cities' }: CityCardProps) => {
   const isFavorites = variant === 'favorites';
 
   return (
@@ -58,4 +59,6 @@ export const CityCard = ({ offer, onCardHover, variant = 'cities' }: CityCardPro
       </div>
     </article>
   );
-};
+});
+
+CityCard.displayName = 'CityCard';

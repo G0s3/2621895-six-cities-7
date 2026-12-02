@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { useSelector } from 'react-redux';
 import { AuthorizationStatus, Review as ReviewType } from '../../types';
 import { Review } from '../review/review';
@@ -8,7 +9,7 @@ type ReviewsListProps = {
   reviews: ReviewType[];
 };
 
-export const ReviewsList = ({ reviews }: ReviewsListProps) => {
+export const ReviewsList = memo(({ reviews }: ReviewsListProps) => {
   const authorizationStatus = useSelector(
     (state: RootState) => state.authorizationStatus,
   );
@@ -29,4 +30,6 @@ export const ReviewsList = ({ reviews }: ReviewsListProps) => {
       )}
     </section>
   );
-};
+});
+
+ReviewsList.displayName = 'ReviewsList';

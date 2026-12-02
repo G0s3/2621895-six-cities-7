@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { OffersList } from '../../components/offers-list';
 import { AuthorizationStatus, Offer } from '../../types';
@@ -32,12 +32,13 @@ const MainPage = ({ offers }: MainPageProps) => {
   const authorizationStatus = useSelector(
     (state: RootState) => state.authorizationStatus,
   );
-  const filteredOffers = offers.filter(
-    (offer) => offer.city.name === activeCity,
+  const filteredOffers = useMemo(
+    () => offers.filter((offer) => offer.city.name === activeCity),
+    [offers, activeCity],
   );
   const city = filteredOffers[0]?.city;
 
-  const sortedOffers = [...filteredOffers].sort((a, b) => {
+  const sortedOffers = useMemo(() => [...filteredOffers].sort((a, b) => {
     switch (activeFilter) {
       case 'Price: low to high':
         return a.price - b.price;
@@ -48,7 +49,21 @@ const MainPage = ({ offers }: MainPageProps) => {
       default:
         return 0;
     }
-  });
+  }), [filteredOffers, activeFilter]);
+
+  const handleCityChange = useCallback(
+    (selectedCity: string) => dispatch(cityChangeAction(selectedCity)),
+    [dispatch],
+  );
+
+  const handleFilterChange = useCallback((option: string) => {
+    setActiveFilter(option);
+    setIsOpen(false);
+  }, []);
+
+  const handleCardHover = useCallback((offerId: string | null) => {
+    setSelectedOfferId(offerId);
+  }, []);
 
   return (
     <div className="page page--gray page--main">
@@ -85,10 +100,7 @@ const MainPage = ({ offers }: MainPageProps) => {
             <CitiesList
               cities={CITIES}
               activeCity={activeCity}
-              onCityChange={
-                (selectedCity) => dispatch(cityChangeAction(selectedCity))
-                // eslint-disable-next-line react/jsx-curly-newline
-              }
+              onCityChange={handleCityChange}
             />
           </section>
         </div>
@@ -116,17 +128,14 @@ const MainPage = ({ offers }: MainPageProps) => {
                   <SortingOptions
                     options={OPTIONS}
                     activeFilter={activeFilter}
-                    onFilterChange={(option) => {
-                      setActiveFilter(option);
-                      setIsOpen(false);
-                    }}
+                    onFilterChange={handleFilterChange}
                   />
                 )}
               </form>
               <div className="cities__places-list places__list tabs__content">
                 <OffersList
                   offers={sortedOffers}
-                  onCardHover={setSelectedOfferId}
+                  onCardHover={handleCardHover}
                 />
               </div>
             </section>

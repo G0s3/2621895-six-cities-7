@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import { AuthorizationStatus, Offer } from '../../types';
 import { OffersList } from '../../components/offers-list';
 import { HeaderNav } from '../../components/header-nav/header-nav';
@@ -11,20 +11,31 @@ type FavoritesPageProps = {
 };
 
 const FavoritesPage = ({ offers }: FavoritesPageProps) => {
-  const favoriteOffers = offers.filter((offer) => offer.isFavorite);
   const [, setActiveOfferId] = useState<string | null>(null);
   const authorizationStatus = useSelector(
     (state: RootState) => state.authorizationStatus,
   );
 
-  const offersByCity = favoriteOffers.reduce<Record<string, Offer[]>>(
-    (acc, offer) => {
-      const cityName = offer.city.name;
-      acc[cityName] = acc[cityName] ? [...acc[cityName], offer] : [offer];
-      return acc;
-    },
-    {},
+  const favoriteOffers = useMemo(
+    () => offers.filter((offer) => offer.isFavorite),
+    [offers],
   );
+
+  const offersByCity = useMemo(
+    () => favoriteOffers.reduce<Record<string, Offer[]>>(
+      (acc, offer) => {
+        const cityName = offer.city.name;
+        acc[cityName] = acc[cityName] ? [...acc[cityName], offer] : [offer];
+        return acc;
+      },
+      {},
+    ),
+    [favoriteOffers],
+  );
+
+  const handleCardHover = useCallback((offerId: string | null) => {
+    setActiveOfferId(offerId);
+  }, []);
 
   return (
     <div className="page">
@@ -68,7 +79,7 @@ const FavoritesPage = ({ offers }: FavoritesPageProps) => {
                   <div className="favorites__places">
                     <OffersList
                       offers={cityOffers}
-                      onCardHover={setActiveOfferId}
+                      onCardHover={handleCardHover}
                       variant="favorites"
                     />
                   </div>
