@@ -1,7 +1,6 @@
 import { useState, ChangeEvent, FormEvent } from 'react';
 import { useParams } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
-import { AppDispatch } from '../../store';
+import { useAppDispatch } from '../../store/hooks';
 import { postCommentAction } from '../../store/api-actions';
 
 type FormState = {
@@ -23,7 +22,7 @@ export const CommentSubmissionForm = () => {
   const [hasError, setHasError] = useState(false);
 
   const { id: offerId } = useParams();
-  const dispatch = useDispatch<AppDispatch>();
+  const dispatch = useAppDispatch();
 
   const handleChange = (
     evt: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,

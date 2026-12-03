@@ -1,9 +1,9 @@
 import { memo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AuthorizationStatus, Offer } from '../../types';
-import { useDispatch, useSelector } from 'react-redux';
-import { AppDispatch, RootState } from '../../store';
+import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { changeFavoriteOffersAction } from '../../store/api-actions';
+import { selectAuthorizationStatus } from '../../store/selectors';
 
 type CityCardProps = {
   offer: Offer;
@@ -14,11 +14,9 @@ type CityCardProps = {
 export const CityCard = memo(
   ({ offer, onCardHover, variant = 'cities' }: CityCardProps) => {
     const isFavorites = variant === 'favorites';
-    const dispatch = useDispatch<AppDispatch>();
+    const dispatch = useAppDispatch();
     const navigate = useNavigate();
-    const authorizationStatus = useSelector(
-      (state: RootState) => state.authorizationStatus,
-    );
+    const authorizationStatus = useAppSelector(selectAuthorizationStatus);
 
     return (
       <article

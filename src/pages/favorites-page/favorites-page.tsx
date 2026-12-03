@@ -3,19 +3,15 @@ import { useState, useMemo, useCallback, useEffect } from 'react';
 import { AuthorizationStatus, Offer } from '../../types';
 import { OffersList } from '../../components/offers-list';
 import { HeaderNav } from '../../components/header-nav/header-nav';
-import { useDispatch, useSelector } from 'react-redux';
-import { AppDispatch, RootState } from '../../store';
+import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { fetchFavoriteOffersAction } from '../../store/api-actions';
+import { selectAuthorizationStatus, selectFavoriteOffers } from '../../store/selectors';
 
 const FavoritesPage = () => {
   const [, setActiveOfferId] = useState<string | null>(null);
-  const dispatch = useDispatch<AppDispatch>();
-  const authorizationStatus = useSelector(
-    (state: RootState) => state.authorizationStatus,
-  );
-  const favoriteOffers = useSelector(
-    (state: RootState) => state.favoriteOffers,
-  );
+  const dispatch = useAppDispatch();
+  const authorizationStatus = useAppSelector(selectAuthorizationStatus);
+  const favoriteOffers = useAppSelector(selectFavoriteOffers);
 
   const offersByCity = useMemo(
     () =>

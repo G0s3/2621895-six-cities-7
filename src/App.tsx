@@ -1,5 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useAppSelector } from './store/hooks';
 import { PrivateRoute } from './components/private-route.tsx/private-route';
 import MainPage from './pages/main-page/main-page';
 import LoginPage from './pages/login-page/login-page';
@@ -8,16 +8,17 @@ import { NotFoundPage } from './pages/not-found-page/not-found-page';
 import OfferPage from './pages/offer-page/offer-page';
 import { ErrorMessage } from './components/error-message/error-message';
 import { Spinner } from './components/spinner/spinner';
-import { RootState } from './store';
 import { AuthorizationStatus } from './types';
+import {
+  selectHasError,
+  selectIsLoading,
+  selectAuthorizationStatus,
+} from './store/selectors';
 
 export const App = () => {
-  const offers = useSelector((state: RootState) => state.offers);
-  const hasError = useSelector((state: RootState) => state.hasError);
-  const isLoading = useSelector((state: RootState) => state.isLoading);
-  const authorizationStatus = useSelector(
-    (state: RootState) => state.authorizationStatus,
-  );
+  const hasError = useAppSelector(selectHasError);
+  const isLoading = useAppSelector(selectIsLoading);
+  const authorizationStatus = useAppSelector(selectAuthorizationStatus);
 
   if (hasError) {
     return <ErrorMessage />;
@@ -30,7 +31,7 @@ export const App = () => {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<MainPage offers={offers} />} />
+        <Route path="/" element={<MainPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route
           path="/favorites"

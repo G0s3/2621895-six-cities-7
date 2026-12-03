@@ -1,18 +1,16 @@
 import { memo } from 'react';
-import { useSelector } from 'react-redux';
+import { useAppSelector } from '../../store/hooks';
 import { AuthorizationStatus, Review as ReviewType } from '../../types';
 import { Review } from '../review/review';
 import { CommentSubmissionForm } from '../comment-submission-form/comment-submission-form';
-import { RootState } from '../../store';
+import { selectAuthorizationStatus } from '../../store/selectors';
 
 type ReviewsListProps = {
   reviews: ReviewType[];
 };
 
 export const ReviewsList = memo(({ reviews }: ReviewsListProps) => {
-  const authorizationStatus = useSelector(
-    (state: RootState) => state.authorizationStatus,
-  );
+  const authorizationStatus = useAppSelector(selectAuthorizationStatus);
 
   return (
     <section className="offer__reviews reviews">

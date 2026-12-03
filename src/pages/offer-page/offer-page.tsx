@@ -5,32 +5,32 @@ import { ReviewsList } from '../../components/reviews-list/reviews-list';
 import { Map } from '../../components/map/map';
 import { AuthorizationStatus } from '../../types';
 import { HeaderNav } from '../../components/header-nav/header-nav';
-import { useDispatch, useSelector } from 'react-redux';
-import { AppDispatch, RootState } from '../../store';
+import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import {
   changeFavoriteOffersAction,
   fetchCommentsAction,
   fetchOfferByIdAction,
   fetchOfferNearbyAction,
 } from '../../store/api-actions';
+import {
+  selectAuthorizationStatus,
+  selectComments,
+  selectCurrentOffer,
+  selectIsOfferNotFound,
+  selectNearbyOffers,
+} from '../../store/selectors';
 
 const OfferPage = () => {
   const [activeOfferId, setActiveOfferId] = useState<string | null>(null);
-  const authorizationStatus = useSelector(
-    (state: RootState) => state.authorizationStatus,
-  );
-  const comments = useSelector((state: RootState) => state.comments);
-  const nearbyOffers = useSelector(
-    (state: RootState) => state.nearbyOffers,
-  ).slice(0, 3);
-  const currentOffer = useSelector((state: RootState) => state.currentOffer);
-  const isOfferNotFound = useSelector(
-    (state: RootState) => state.isOfferNotFound,
-  );
+  const authorizationStatus = useAppSelector(selectAuthorizationStatus);
+  const comments = useAppSelector(selectComments);
+  const nearbyOffers = useAppSelector(selectNearbyOffers).slice(0, 3);
+  const currentOffer = useAppSelector(selectCurrentOffer);
+  const isOfferNotFound = useAppSelector(selectIsOfferNotFound);
   const navigate = useNavigate();
 
   const { id } = useParams();
-  const dispatch = useDispatch<AppDispatch>();
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
     if (id) {

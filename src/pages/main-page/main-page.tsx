@@ -1,20 +1,16 @@
 import { useState, useMemo, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { OffersList } from '../../components/offers-list';
-import { AuthorizationStatus, Offer } from '../../types';
+import { AuthorizationStatus } from '../../types';
 import { Map } from '../../components/map/map';
 import { CitiesList } from '../../components/cities-list/cities-list';
-import { useDispatch, useSelector } from 'react-redux';
-import { RootState } from '../../store';
+import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { CITIES } from '../../constants/constants';
 import { cityChangeAction } from '../../store/actions/action';
 import { SortingOptions } from '../../components/sorting-options/sorting-options';
 import { HeaderNav } from '../../components/header-nav/header-nav';
 import { MainEmpty } from '../../components/main-empty/main-empty';
-
-type MainPageProps = {
-  offers: Offer[];
-};
+import { selectCity, selectAuthorizationStatus, selectOffersByCity } from '../../store/selectors';
 
 const OPTIONS = [
   'Popular',
@@ -23,20 +19,16 @@ const OPTIONS = [
   'Top rated first',
 ];
 
-const MainPage = ({ offers }: MainPageProps) => {
-  const dispatch = useDispatch();
-  const activeCity = useSelector((state: RootState) => state.city);
+const MainPage = () => {
+  const dispatch = useAppDispatch();
+  const activeCity = useAppSelector(selectCity);
+  const authorizationStatus = useAppSelector(selectAuthorizationStatus);
+  const filteredOffers = useAppSelector(selectOffersByCity);
 
   const [selectedOfferId, setSelectedOfferId] = useState<string | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState('Popular');
-  const authorizationStatus = useSelector(
-    (state: RootState) => state.authorizationStatus,
-  );
-  const filteredOffers = useMemo(
-    () => offers.filter((offer) => offer.city.name === activeCity),
-    [offers, activeCity],
-  );
+
   const city = filteredOffers[0]?.city;
 
   const sortedOffers = useMemo(() => [...filteredOffers].sort((a, b) => {

@@ -1,23 +1,21 @@
 import { Link } from 'react-router-dom';
-import { useDispatch, useSelector } from 'react-redux';
-import { AppDispatch, RootState } from '../../store';
+import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { logoutAction } from '../../store/api-actions';
+import { selectEmail, selectFavoriteOffers } from '../../store/selectors';
 
 type HeaderNavProps = {
   userIsAuthorized: boolean;
 };
 
 export const HeaderNav = ({ userIsAuthorized }: HeaderNavProps) => {
-  const dispatch = useDispatch<AppDispatch>();
+  const dispatch = useAppDispatch();
 
   const handleSignOut = (evt: React.MouseEvent<HTMLAnchorElement>) => {
     evt.preventDefault();
     dispatch(logoutAction());
   };
-  const favoriteOffers = useSelector(
-    (state: RootState) => state.favoriteOffers,
-  );
-  const email = useSelector((state: RootState) => state.email);
+  const favoriteOffers = useAppSelector(selectFavoriteOffers);
+  const email = useAppSelector(selectEmail);
 
   return (
     <nav className="header__nav">
