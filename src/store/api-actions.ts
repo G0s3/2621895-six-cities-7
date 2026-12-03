@@ -7,8 +7,12 @@ import {
   Offers,
   UserData,
   Review,
+  Offer,
 } from '../types';
-import { setAuthorizationStatusAction } from './actions/action';
+import {
+  setAuthorizationStatusAction,
+  setUserEmailAction,
+} from './actions/action';
 import { saveToken, dropToken } from '../services/token';
 
 // Offers
@@ -74,13 +78,38 @@ export const logoutAction = createAsyncThunk<
   dropToken();
 });
 
-// Authorization
-export const fetchUserAuthorizationStatusAction = createAsyncThunk<
-  AuthorizationStatus,
+// Favorite
+export const fetchFavoriteOffersAction = createAsyncThunk<
+  Offers,
   void,
   { extra: AxiosInstance }
->('/six-cities/login', async (_arg, { extra: api }) => {
-  const { data } = await api.get<AuthorizationStatus>('/login');
+>('/six-cities/favorite', async (_arg, { extra: api }) => {
+  const { data } = await api.get<Offers>('/favorite');
+  return data;
+});
+
+export const changeFavoriteOffersAction = createAsyncThunk<
+  Offer,
+  { offerId: string; status: 0 | 1 },
+  { extra: AxiosInstance }
+>(
+  '/six-cities/favorite/{offerId}/{status}',
+  async ({ offerId, status }, { extra: api }) => {
+    const { data } = await api.post<Offer>(`/favorite/${offerId}/${status}`);
+
+    return data;
+  },
+);
+
+// Authorization
+export const fetchUserAuthorizationStatusAction = createAsyncThunk<
+  UserData,
+  void,
+  { extra: AxiosInstance }
+>('/six-cities/login', async (_arg, { extra: api, dispatch }) => {
+  const { data } = await api.get<UserData>('/login');
+  dispatch(setUserEmailAction(data.email));
+  dispatch(fetchFavoriteOffersAction());
   return data;
 });
 
@@ -92,10 +121,12 @@ export const loginAction = createAsyncThunk<
   '/six-cities/login',
   async ({ email, password }, { extra: api, dispatch }) => {
     const {
-      data: { token },
+      data: { token, email: userEmail },
     } = await api.post<UserData>('/login', { email, password });
     saveToken(token);
 
     dispatch(setAuthorizationStatusAction(AuthorizationStatus.Auth));
+    dispatch(setUserEmailAction(userEmail));
+    dispatch(fetchFavoriteOffersAction());
   },
 );

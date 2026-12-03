@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
-import { AppDispatch } from '../../store';
+import { useDispatch, useSelector } from 'react-redux';
+import { AppDispatch, RootState } from '../../store';
 import { logoutAction } from '../../store/api-actions';
 
 type HeaderNavProps = {
@@ -14,6 +14,10 @@ export const HeaderNav = ({ userIsAuthorized }: HeaderNavProps) => {
     evt.preventDefault();
     dispatch(logoutAction());
   };
+  const favoriteOffers = useSelector(
+    (state: RootState) => state.favoriteOffers,
+  );
+  const email = useSelector((state: RootState) => state.email);
 
   return (
     <nav className="header__nav">
@@ -26,10 +30,10 @@ export const HeaderNav = ({ userIsAuthorized }: HeaderNavProps) => {
                 to="/favorites"
               >
                 <div className="header__avatar-wrapper user__avatar-wrapper"></div>
-                <span className="header__user-name user__name">
-                  Oliver.conner@gmail.com
+                <span className="header__user-name user__name">{email}</span>
+                <span className="header__favorite-count">
+                  {favoriteOffers.length}
                 </span>
-                <span className="header__favorite-count">3</span>
               </Link>
             </li>
             <li className="header__nav-item">

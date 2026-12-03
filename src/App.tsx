@@ -40,7 +40,7 @@ export const App = () => {
                 authorizationStatus === AuthorizationStatus.Auth
               }
             >
-              <FavoritesPage offers={offers} />
+              <FavoritesPage />
             </PrivateRoute>
           }
         />

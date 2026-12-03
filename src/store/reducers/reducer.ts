@@ -3,6 +3,7 @@ import {
   cityChangeAction,
   populatingOffersAction,
   setAuthorizationStatusAction,
+  setUserEmailAction,
 } from '../actions/action';
 import { AuthorizationStatus, Offer, OfferDetail, Review } from '../../types';
 import {
@@ -13,11 +14,15 @@ import {
   fetchUserAuthorizationStatusAction,
   logoutAction,
   postCommentAction,
+  fetchFavoriteOffersAction,
+  changeFavoriteOffersAction,
 } from '../api-actions';
 
 type InitialState = {
   city: string;
   offers: Offer[];
+  favoriteOffers: Offer[];
+  email: string | null;
   hasError: boolean;
   isLoading: boolean;
   authorizationStatus: AuthorizationStatus;
@@ -30,6 +35,8 @@ type InitialState = {
 const initialState: InitialState = {
   city: 'Paris',
   offers: [],
+  favoriteOffers: [],
+  email: null,
   isLoading: false,
   hasError: false,
   authorizationStatus: AuthorizationStatus.Unknown,
@@ -85,5 +92,32 @@ export const reducer = createReducer(initialState, (builder) => {
     })
     .addCase(logoutAction.fulfilled, (state) => {
       state.authorizationStatus = AuthorizationStatus.NoAuth;
+      state.email = null;
+      state.favoriteOffers = [];
+    })
+    .addCase(fetchFavoriteOffersAction.fulfilled, (state, action) => {
+      state.favoriteOffers = action.payload;
+    })
+    .addCase(changeFavoriteOffersAction.fulfilled, (state, action) => {
+      const updatedOffer = action.payload;
+      const offerIndex = state.offers.findIndex(
+        (offer) => offer.id === updatedOffer.id,
+      );
+      if (updatedOffer.isFavorite) {
+        state.favoriteOffers.push(updatedOffer);
+      } else {
+        state.favoriteOffers = state.favoriteOffers.filter(
+          (offer) => offer.id !== updatedOffer.id,
+        );
+      }
+      if (offerIndex !== -1) {
+        state.offers[offerIndex] = updatedOffer;
+      }
+      if (state.currentOffer?.id === updatedOffer.id) {
+        state.currentOffer.isFavorite = updatedOffer.isFavorite;
+      }
+    })
+    .addCase(setUserEmailAction, (state, action) => {
+      state.email = action.payload;
     });
 });

@@ -62,4 +62,5 @@ export type AuthData = {
 
 export type UserData = {
   token: string;
+  email: string;
 };

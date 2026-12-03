@@ -10,6 +10,7 @@ import { CITIES } from '../../constants/constants';
 import { cityChangeAction } from '../../store/actions/action';
 import { SortingOptions } from '../../components/sorting-options/sorting-options';
 import { HeaderNav } from '../../components/header-nav/header-nav';
+import { MainEmpty } from '../../components/main-empty/main-empty';
 
 type MainPageProps = {
   offers: Offer[];
@@ -93,7 +94,7 @@ const MainPage = ({ offers }: MainPageProps) => {
         </div>
       </header>
 
-      <main className="page__main page__main--index">
+      <main className={`page__main page__main--index${filteredOffers.length === 0 ? ' page__main--index-empty' : ''}`}>
         <h1 className="visually-hidden">Cities</h1>
         <div className="tabs">
           <section className="locations container">
@@ -105,50 +106,54 @@ const MainPage = ({ offers }: MainPageProps) => {
           </section>
         </div>
         <div className="cities">
-          <div className="cities__places-container container">
-            <section className="cities__places places">
-              <h2 className="visually-hidden">Places</h2>
-              <b className="places__found">
-                {filteredOffers.length} places to stay in {activeCity}
-              </b>
-              <form
-                className="places__sorting"
-                action="#"
-                method="get"
-                onClick={() => setIsOpen(!isOpen)}
-              >
-                <span className="places__sorting-caption">Sort by</span>
-                <span className="places__sorting-type" tabIndex={0}>
-                  {activeFilter}
-                  <svg className="places__sorting-arrow" width="7" height="4">
-                    <use href="#icon-arrow-select"></use>
-                  </svg>
-                </span>
-                {isOpen && (
-                  <SortingOptions
-                    options={OPTIONS}
-                    activeFilter={activeFilter}
-                    onFilterChange={handleFilterChange}
+          {filteredOffers.length === 0 ? (
+            <MainEmpty activeCity={activeCity} />
+          ) : (
+            <div className="cities__places-container container">
+              <section className="cities__places places">
+                <h2 className="visually-hidden">Places</h2>
+                <b className="places__found">
+                  {filteredOffers.length} places to stay in {activeCity}
+                </b>
+                <form
+                  className="places__sorting"
+                  action="#"
+                  method="get"
+                  onClick={() => setIsOpen(!isOpen)}
+                >
+                  <span className="places__sorting-caption">Sort by</span>
+                  <span className="places__sorting-type" tabIndex={0}>
+                    {activeFilter}
+                    <svg className="places__sorting-arrow" width="7" height="4">
+                      <use href="#icon-arrow-select"></use>
+                    </svg>
+                  </span>
+                  {isOpen && (
+                    <SortingOptions
+                      options={OPTIONS}
+                      activeFilter={activeFilter}
+                      onFilterChange={handleFilterChange}
+                    />
+                  )}
+                </form>
+                <div className="cities__places-list places__list tabs__content">
+                  <OffersList
+                    offers={sortedOffers}
+                    onCardHover={handleCardHover}
+                  />
+                </div>
+              </section>
+              <div className="cities__right-section">
+                {city && (
+                  <Map
+                    city={city}
+                    offers={filteredOffers}
+                    selectedOfferId={selectedOfferId}
                   />
                 )}
-              </form>
-              <div className="cities__places-list places__list tabs__content">
-                <OffersList
-                  offers={sortedOffers}
-                  onCardHover={handleCardHover}
-                />
               </div>
-            </section>
-            <div className="cities__right-section">
-              {city && (
-                <Map
-                  city={city}
-                  offers={filteredOffers}
-                  selectedOfferId={selectedOfferId}
-                />
-              )}
             </div>
-          </div>
+          )}
         </div>
       </main>
     </div>

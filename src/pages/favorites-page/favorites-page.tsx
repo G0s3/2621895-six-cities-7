@@ -1,41 +1,39 @@
 import { Link } from 'react-router-dom';
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useEffect } from 'react';
 import { AuthorizationStatus, Offer } from '../../types';
 import { OffersList } from '../../components/offers-list';
 import { HeaderNav } from '../../components/header-nav/header-nav';
-import { useSelector } from 'react-redux';
-import { RootState } from '../../store';
+import { useDispatch, useSelector } from 'react-redux';
+import { AppDispatch, RootState } from '../../store';
+import { fetchFavoriteOffersAction } from '../../store/api-actions';
 
-type FavoritesPageProps = {
-  offers: Offer[];
-};
-
-const FavoritesPage = ({ offers }: FavoritesPageProps) => {
+const FavoritesPage = () => {
   const [, setActiveOfferId] = useState<string | null>(null);
+  const dispatch = useDispatch<AppDispatch>();
   const authorizationStatus = useSelector(
     (state: RootState) => state.authorizationStatus,
   );
-
-  const favoriteOffers = useMemo(
-    () => offers.filter((offer) => offer.isFavorite),
-    [offers],
+  const favoriteOffers = useSelector(
+    (state: RootState) => state.favoriteOffers,
   );
 
   const offersByCity = useMemo(
-    () => favoriteOffers.reduce<Record<string, Offer[]>>(
-      (acc, offer) => {
+    () =>
+      favoriteOffers.reduce<Record<string, Offer[]>>((acc, offer) => {
         const cityName = offer.city.name;
         acc[cityName] = acc[cityName] ? [...acc[cityName], offer] : [offer];
         return acc;
-      },
-      {},
-    ),
+      }, {}),
     [favoriteOffers],
   );
 
   const handleCardHover = useCallback((offerId: string | null) => {
     setActiveOfferId(offerId);
   }, []);
+
+  useEffect(() => {
+    dispatch(fetchFavoriteOffersAction());
+  }, [dispatch]);
 
   return (
     <div className="page">
