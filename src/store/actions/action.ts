@@ -1,5 +1,5 @@
 import { createAction } from '@reduxjs/toolkit';
-import { AuthorizationStatus, Offer, Review } from '../../types';
+import { AuthorizationStatus, Offer } from '../../types';
 
 export const Action = {
   CITY_CHANGE: 'CITY_CHANGE',
@@ -16,4 +16,3 @@ export const setAuthorizationStatusAction = createAction<AuthorizationStatus>(
   Action.SET_AUTHORIZATION_STATUS,
 );
 export const setUserEmailAction = createAction<string>(Action.SET_USER_EMAIL);
-export const postCommentAction = createAction<Review>('POST_COMMENT');

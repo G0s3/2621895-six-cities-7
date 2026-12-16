@@ -33,6 +33,7 @@ export const offersReducer = createReducer(initialState, (builder) => {
     })
     .addCase(fetchOffersAction.pending, (state) => {
       state.isLoading = true;
+      state.hasError = false;
     })
     .addCase(fetchOffersAction.fulfilled, (state, action) => {
       state.offers = action.payload;
@@ -57,7 +58,9 @@ export const offersReducer = createReducer(initialState, (builder) => {
     })
     .addCase(changeFavoriteOffersAction.fulfilled, (state, action) => {
       const updatedOffer = action.payload;
-      const offerIndex = state.offers.findIndex((offer) => offer.id === updatedOffer.id);
+      const offerIndex = state.offers.findIndex(
+        (offer) => offer.id === updatedOffer.id,
+      );
       if (offerIndex !== -1) {
         state.offers[offerIndex] = updatedOffer;
       }

@@ -1,5 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
-import { rootReducer } from './reducers/rootReducer';
+import { rootReducer } from './reducers/root-reducer';
 import { createAPI } from '../api';
 
 export const api = createAPI();
