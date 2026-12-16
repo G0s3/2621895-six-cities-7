@@ -3,7 +3,7 @@ import MockAdapter from 'axios-mock-adapter';
 import axios from 'axios';
 import { configureMockStore } from '@jedmao/redux-mock-store';
 import thunk from 'redux-thunk';
-import type { Action } from '@reduxjs/toolkit';
+import type { AnyAction } from '@reduxjs/toolkit';
 import type { ThunkDispatch } from 'redux-thunk';
 import type { AxiosInstance } from 'axios';
 import {
@@ -20,13 +20,13 @@ import { setUserEmailAction } from './actions/action';
 import { makeMockOffer, makeMockOfferDetail, makeMockReview } from '../utils/mocks';
 import faker from 'faker';
 
-type AppThunkDispatch = ThunkDispatch<Record<string, unknown>, AxiosInstance, Action>;
+type AppThunkDispatch = ThunkDispatch<Record<string, unknown>, AxiosInstance, AnyAction>;
 
 describe('api-actions', () => {
   const mockAxios = axios.create();
   const mockAdapter = new MockAdapter(mockAxios);
   const createStore = () =>
-    configureMockStore<Record<string, unknown>, Action, AppThunkDispatch>([
+    configureMockStore<Record<string, unknown>, AnyAction, AppThunkDispatch>([
       thunk.withExtraArgument(mockAxios),
     ])({});
 
