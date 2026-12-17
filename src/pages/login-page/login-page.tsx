@@ -126,7 +126,10 @@ const LoginPage = () => {
                 className="locations__item-link"
                 href="#"
                 data-testid="city-quick-link"
-                onClick={(e) => { e.preventDefault(); handleCityClick(); }}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleCityClick();
+                }}
               >
                 <span>{randomCity}</span>
               </a>
