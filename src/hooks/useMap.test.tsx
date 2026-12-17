@@ -38,7 +38,7 @@ describe('useMap', () => {
     expect(result.current).toBeNull();
   });
 
-  it('returns a map instance when mapRef is attached to a DOM element', async () => {
+  it('returns a map instance when mapRef is attached to a DOM element', () => {
     const container = document.createElement('div');
     document.body.appendChild(container);
 
