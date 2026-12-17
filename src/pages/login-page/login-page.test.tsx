@@ -37,7 +37,7 @@ describe('LoginPage', () => {
     vi.mocked(loginAction).mockReturnValue({
       type: 'user/login/fulfilled',
       unwrap: () => Promise.resolve(),
-    } as ReturnType<ReturnType<typeof loginAction>>);
+    } as unknown as ReturnType<typeof loginAction>);
   });
 
   it('renders sign-in heading', () => {
@@ -74,7 +74,7 @@ describe('LoginPage', () => {
     vi.mocked(loginAction).mockReturnValue({
       type: 'user/login/rejected',
       unwrap: () => Promise.reject(new Error('Invalid credentials')),
-    } as ReturnType<ReturnType<typeof loginAction>>);
+    } as unknown as ReturnType<typeof loginAction>);
 
     renderLoginPage();
     await userEvent.type(screen.getByPlaceholderText('Email'), 'bad@test.com');

@@ -49,11 +49,9 @@ describe('CommentSubmissionForm', () => {
   beforeEach(async () => {
     const { postCommentAction } = await import('../../store/api-actions');
     vi.mocked(postCommentAction).mockClear();
-    vi.mocked(postCommentAction).mockReturnValue({
-      type: 'comments/postComment/fulfilled',
-      payload: [],
-      unwrap: () => Promise.resolve([]),
-    } as ReturnType<ReturnType<typeof postCommentAction>>);
+    vi.mocked(postCommentAction).mockReturnValue(
+      { type: 'comments/postComment/fulfilled', payload: [], unwrap: () => Promise.resolve([]) } as unknown as ReturnType<typeof postCommentAction>,
+    );
   });
 
   it('renders the form with textarea and submit button', () => {
@@ -108,10 +106,9 @@ describe('CommentSubmissionForm', () => {
 
   it('shows error message when form submission fails', async () => {
     const { postCommentAction } = await import('../../store/api-actions');
-    vi.mocked(postCommentAction).mockReturnValue({
-      type: 'comments/postComment/rejected',
-      unwrap: () => Promise.reject(new Error('failed')),
-    } as ReturnType<ReturnType<typeof postCommentAction>>);
+    vi.mocked(postCommentAction).mockReturnValue(
+      { type: 'comments/postComment/rejected', unwrap: () => Promise.reject(new Error('failed')) } as unknown as ReturnType<typeof postCommentAction>,
+    );
 
     renderForm();
     await userEvent.click(screen.getByTitle('perfect'));
