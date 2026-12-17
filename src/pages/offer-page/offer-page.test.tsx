@@ -109,6 +109,36 @@ const renderOfferPage = (preloadedState?: Parameters<typeof configureStore>[0]['
   );
 };
 
+const renderOfferPageWithOffer = (offer: ReturnType<typeof makeMockOfferDetail>) => {
+  const store = configureStore({
+    reducer: rootReducer,
+    preloadedState: {
+      user: { authorizationStatus: AuthorizationStatus.Auth, email: 'user@test.com' },
+      offers: {
+        offers: [],
+        isLoading: false,
+        hasError: false,
+        currentOffer: offer,
+        nearbyOffers: [],
+        isOfferNotFound: false,
+      },
+      favorites: { favoriteOffers: [] },
+      comments: { comments: [] },
+    },
+  });
+  return render(
+    <Provider store={store}>
+      <MemoryRouter initialEntries={[`/offer/${offer.id}`]}>
+        <Routes>
+          <Route path="/offer/:id" element={<OfferPage />} />
+          <Route path="/not-found" element={<div>Not Found Page</div>} />
+          <Route path="/login" element={<div>Login Page</div>} />
+        </Routes>
+      </MemoryRouter>
+    </Provider>,
+  );
+};
+
 describe('OfferPage', () => {
   beforeEach(async () => {
     const { fetchOfferByIdAction, fetchOfferNearbyAction, fetchCommentsAction, changeFavoriteOffersAction } =
@@ -173,5 +203,45 @@ describe('OfferPage', () => {
     });
     await userEvent.click(screen.getByRole('button', { name: /To bookmarks/i }));
     expect(screen.getByText('Login Page')).toBeInTheDocument();
+  });
+
+  it('renders at most 6 images', () => {
+    const offer = {
+      ...makeMockOfferDetail(),
+      id: OFFER_ID,
+      images: Array.from({ length: 10 }, (_, i) => `https://example.com/img${i}.jpg`),
+    };
+    renderOfferPageWithOffer(offer);
+    expect(document.querySelectorAll('.offer__image')).toHaveLength(6);
+  });
+
+  it('capitalizes offer type', () => {
+    const offer = { ...makeMockOfferDetail(), id: OFFER_ID, type: 'apartment' as const };
+    renderOfferPageWithOffer(offer);
+    expect(screen.getByText('Apartment')).toBeInTheDocument();
+  });
+
+  it('renders "Bedroom" (singular) when bedrooms === 1', () => {
+    const offer = { ...makeMockOfferDetail(), id: OFFER_ID, bedrooms: 1 };
+    renderOfferPageWithOffer(offer);
+    expect(screen.getByText('1 Bedroom')).toBeInTheDocument();
+  });
+
+  it('renders "Bedrooms" (plural) when bedrooms > 1', () => {
+    const offer = { ...makeMockOfferDetail(), id: OFFER_ID, bedrooms: 3 };
+    renderOfferPageWithOffer(offer);
+    expect(screen.getByText('3 Bedrooms')).toBeInTheDocument();
+  });
+
+  it('renders "adult" (singular) when maxAdults === 1', () => {
+    const offer = { ...makeMockOfferDetail(), id: OFFER_ID, maxAdults: 1 };
+    renderOfferPageWithOffer(offer);
+    expect(screen.getByText('Max 1 adult')).toBeInTheDocument();
+  });
+
+  it('renders "adults" (plural) when maxAdults > 1', () => {
+    const offer = { ...makeMockOfferDetail(), id: OFFER_ID, maxAdults: 4 };
+    renderOfferPageWithOffer(offer);
+    expect(screen.getByText('Max 4 adults')).toBeInTheDocument();
   });
 });

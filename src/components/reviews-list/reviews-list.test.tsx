@@ -53,4 +53,19 @@ describe('ReviewsList', () => {
     renderReviewsList([], AuthorizationStatus.NoAuth);
     expect(screen.getByText(/Reviews/)).toBeInTheDocument();
   });
+
+  it('renders at most 10 reviews even when more are provided', () => {
+    const reviews = Array.from({ length: 15 }, () => makeMockReview());
+    renderReviewsList(reviews, AuthorizationStatus.NoAuth);
+    expect(document.querySelectorAll('.reviews__item')).toHaveLength(10);
+  });
+
+  it('renders reviews sorted from newest to oldest', () => {
+    const older = { ...makeMockReview(), comment: 'older', date: '2020-01-01T00:00:00.000Z' };
+    const newer = { ...makeMockReview(), comment: 'newer', date: '2023-06-01T00:00:00.000Z' };
+    renderReviewsList([older, newer], AuthorizationStatus.NoAuth);
+    const items = document.querySelectorAll('.reviews__item');
+    expect(items[0]).toHaveTextContent('newer');
+    expect(items[1]).toHaveTextContent('older');
+  });
 });

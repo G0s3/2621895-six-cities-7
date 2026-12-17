@@ -31,10 +31,10 @@ describe('Review', () => {
     expect(timeEl).toHaveAttribute('dateTime', review.date.substring(0, 10));
   });
 
-  it('renders rating span with correct width', () => {
+  it('renders rating span with correct width based on rounded rating', () => {
     const review = makeMockReview();
     const { container } = render(<Review review={review} />);
     const ratingSpan = container.querySelector('.reviews__stars span');
-    expect(ratingSpan).toHaveStyle(`width: ${(review.rating / 5) * 100}%`);
+    expect(ratingSpan).toHaveStyle(`width: ${Math.round(review.rating) * 20}%`);
   });
 });
