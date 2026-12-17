@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, it, expect } from 'vitest';
 import { vi } from 'vitest';
 import { SortingOptions } from './sorting-options';
@@ -39,5 +40,19 @@ describe('SortingOptions', () => {
     );
     expect(screen.getByText('Top rated first')).toHaveClass('places__option--active');
     expect(screen.getByText('Popular')).not.toHaveClass('places__option--active');
+  });
+
+  it('calls onFilterChange with the clicked option value', async () => {
+    const handleFilterChange = vi.fn();
+    render(<SortingOptions options={OPTIONS} activeFilter="Popular" onFilterChange={handleFilterChange} />);
+    await userEvent.click(screen.getByText('Top rated first'));
+    expect(handleFilterChange).toHaveBeenCalledWith('Top rated first');
+  });
+
+  it('calls onFilterChange with the correct value for each option', async () => {
+    const handleFilterChange = vi.fn();
+    render(<SortingOptions options={OPTIONS} activeFilter="Popular" onFilterChange={handleFilterChange} />);
+    await userEvent.click(screen.getByText('Price: low to high'));
+    expect(handleFilterChange).toHaveBeenCalledWith('Price: low to high');
   });
 });
