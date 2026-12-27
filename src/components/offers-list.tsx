@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { Offer } from '../types';
-import { CityCard } from './city-card/сity-сard';
+import { CityCard } from './city-card/city-card';
 
 type OffersListProps = {
   offers: Offer[];
@@ -8,12 +8,19 @@ type OffersListProps = {
   variant?: 'cities' | 'favorites' | 'near-places';
 };
 
-export const OffersList = memo(({ offers, onCardHover, variant }: OffersListProps) => (
-  <>
-    {offers.map((offer) => (
-      <CityCard key={offer.id} offer={offer} onCardHover={onCardHover} variant={variant} />
-    ))}
-  </>
-));
+export const OffersList = memo(
+  ({ offers, onCardHover, variant }: OffersListProps) => (
+    <>
+      {offers.map((offer) => (
+        <CityCard
+          key={offer.id}
+          offer={offer}
+          onCardHover={onCardHover}
+          variant={variant}
+        />
+      ))}
+    </>
+  ),
+);
 
 OffersList.displayName = 'OffersList';

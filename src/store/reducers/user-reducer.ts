@@ -21,6 +21,9 @@ export const userReducer = createReducer(initialState, (builder) => {
     .addCase(fetchUserAuthorizationStatusAction.fulfilled, (state) => {
       state.authorizationStatus = AuthorizationStatus.Auth;
     })
+    .addCase(fetchUserAuthorizationStatusAction.rejected, (state) => {
+      state.authorizationStatus = AuthorizationStatus.NoAuth;
+    })
     .addCase(setUserEmailAction, (state, action) => {
       state.email = action.payload;
     })
