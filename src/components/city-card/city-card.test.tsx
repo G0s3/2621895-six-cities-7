@@ -15,7 +15,7 @@ import { AuthorizationStatus } from '../../types';
 vi.mock('../../store/api-actions', async () => {
   const actual = await vi.importActual<
     typeof import('../../store/api-actions')
-  >('../../store/api-actions');
+      >('../../store/api-actions');
   return {
     ...actual,
     changeFavoriteOffersAction: Object.assign(

@@ -1,5 +1,5 @@
-import { useState, useMemo, useCallback, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useState, useMemo, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { OffersList } from '../../components/offers-list';
 import { AuthorizationStatus } from '../../types';
 import { Map } from '../../components/map/map';
@@ -7,7 +7,6 @@ import { CitiesList } from '../../components/cities-list/cities-list';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { CITIES } from '../../constants/constants';
 import { cityChangeAction } from '../../store/actions/action';
-import { fetchOffersAction } from '../../store/api-actions';
 import { SortingOptions } from '../../components/sorting-options/sorting-options';
 import { HeaderNav } from '../../components/header-nav/header-nav';
 import { MainEmpty } from '../../components/main-empty/main-empty';
@@ -22,7 +21,6 @@ const OPTIONS = [
 
 const MainPage = () => {
   const dispatch = useAppDispatch();
-  const { key: locationKey } = useLocation();
   const activeCity = useAppSelector(selectCity);
   const authorizationStatus = useAppSelector(selectAuthorizationStatus);
   const filteredOffers = useAppSelector(selectOffersByCity);
@@ -45,10 +43,6 @@ const MainPage = () => {
         return 0;
     }
   }), [filteredOffers, activeFilter]);
-
-  useEffect(() => {
-    dispatch(fetchOffersAction());
-  }, [dispatch, locationKey]);
 
   const handleCityChange = useCallback(
     (selectedCity: string) => dispatch(cityChangeAction(selectedCity)),

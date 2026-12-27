@@ -11,18 +11,20 @@ import { Spinner } from './components/spinner/spinner';
 import { AuthorizationStatus } from './types';
 import {
   selectHasError,
+  selectIsLoading,
   selectAuthorizationStatus,
 } from './store/selectors';
 
 export const App = () => {
   const hasError = useAppSelector(selectHasError);
+  const isLoading = useAppSelector(selectIsLoading);
   const authorizationStatus = useAppSelector(selectAuthorizationStatus);
 
   if (hasError) {
     return <ErrorMessage />;
   }
 
-  if (authorizationStatus === AuthorizationStatus.Unknown) {
+  if (isLoading) {
     return <Spinner />;
   }
 
