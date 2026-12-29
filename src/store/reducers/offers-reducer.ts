@@ -64,6 +64,12 @@ export const offersReducer = createReducer(initialState, (builder) => {
       if (offerIndex !== -1) {
         state.offers[offerIndex] = updatedOffer;
       }
+      const nearbyIndex = state.nearbyOffers.findIndex(
+        (offer) => offer.id === updatedOffer.id,
+      );
+      if (nearbyIndex !== -1) {
+        state.nearbyOffers[nearbyIndex] = updatedOffer;
+      }
       if (state.currentOffer?.id === updatedOffer.id) {
         state.currentOffer.isFavorite = updatedOffer.isFavorite;
       }

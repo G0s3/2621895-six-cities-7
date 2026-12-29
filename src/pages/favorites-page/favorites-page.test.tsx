@@ -34,7 +34,7 @@ vi.mock('../../store/api-actions', async () => {
   };
 });
 
-vi.mock('../../components/offers-list', () => ({
+vi.mock('../../components/offers-list/offers-list', () => ({
   OffersList: ({ offers }: { offers: unknown[] }) => (
     <div data-testid="offers-list">Offers: {offers.length}</div>
   ),

@@ -14,7 +14,7 @@ vi.mock('../../components/map/map', () => ({
   Map: () => <div data-testid="map">Map</div>,
 }));
 
-vi.mock('../../components/offers-list', () => ({
+vi.mock('../../components/offers-list/offers-list', () => ({
   OffersList: ({ offers }: { offers: unknown[] }) => (
     <div data-testid="offers-list">Offers: {offers.length}</div>
   ),

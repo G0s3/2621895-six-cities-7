@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { OffersList } from '../../components/offers-list';
+import { OffersList } from '../../components/offers-list/offers-list';
 import { ReviewsList } from '../../components/reviews-list/reviews-list';
 import { Map } from '../../components/map/map';
 import { AuthorizationStatus } from '../../types';

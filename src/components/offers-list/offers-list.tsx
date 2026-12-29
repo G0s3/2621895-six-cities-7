@@ -1,6 +1,6 @@
 import { memo } from 'react';
-import { Offer } from '../types';
-import { CityCard } from './city-card/city-card';
+import { Offer } from '../../types';
+import { CityCard } from '../city-card/city-card';
 
 type OffersListProps = {
   offers: Offer[];

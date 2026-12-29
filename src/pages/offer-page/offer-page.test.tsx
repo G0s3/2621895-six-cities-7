@@ -70,7 +70,7 @@ vi.mock('../../components/reviews-list/reviews-list', () => ({
   ReviewsList: () => <div data-testid="reviews-list">Reviews</div>,
 }));
 
-vi.mock('../../components/offers-list', () => ({
+vi.mock('../../components/offers-list/offers-list', () => ({
   OffersList: () => <div data-testid="nearby-offers">Nearby</div>,
 }));
 

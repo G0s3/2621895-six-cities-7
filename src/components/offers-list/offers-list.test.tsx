@@ -2,8 +2,8 @@ import { screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import { vi } from 'vitest';
 import { OffersList } from './offers-list';
-import { makeMockOffer } from '../utils/mocks';
-import { renderWithProviders } from '../utils/test-utils';
+import { makeMockOffer } from '../../utils/mocks';
+import { renderWithProviders } from '../../utils/test-utils';
 
 describe('OffersList', () => {
   it('renders correct number of offer cards', () => {

@@ -1,6 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { useAppSelector } from './store/hooks';
-import { PrivateRoute } from './components/private-route.tsx/private-route';
+import { PrivateRoute } from './components/private-route/private-route';
 import MainPage from './pages/main-page/main-page';
 import LoginPage from './pages/login-page/login-page';
 import FavoritesPage from './pages/favorites-page/favorites-page';

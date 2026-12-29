@@ -1,6 +1,6 @@
 import { useState, useMemo, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { OffersList } from '../../components/offers-list';
+import { OffersList } from '../../components/offers-list/offers-list';
 import { AuthorizationStatus } from '../../types';
 import { Map } from '../../components/map/map';
 import { CitiesList } from '../../components/cities-list/cities-list';

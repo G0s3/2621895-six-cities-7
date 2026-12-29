@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import { AuthorizationStatus, Offer } from '../../types';
-import { OffersList } from '../../components/offers-list';
+import { OffersList } from '../../components/offers-list/offers-list';
 import { HeaderNav } from '../../components/header-nav/header-nav';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { fetchFavoriteOffersAction } from '../../store/api-actions';
